@@ -1,0 +1,54 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LM Coach</title><style>
+body{
+background:#0b1020;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:20px;
+}
+h1{margin-top:10px}
+button{
+width:95%;
+padding:18px;
+margin:10px 0;
+font-size:20px;
+border-radius:14px;
+border:none;
+font-weight:bold;
+}
+.inf{background:#22c55e;}
+.ran{background:#3b82f6;}
+.cav{background:#ef4444;}
+#result{
+margin-top:25px;
+font-size:26px;
+font-weight:bold;
+}
+</style></head><body><h1>⚔ LM Coach</h1>
+<p>Toca el tipo de tropa enemiga</p><button class="inf" onclick="decide('inf')">Infantería</button>
+<button class="ran" onclick="decide('ran')">Rango</button>
+<button class="cav" onclick="decide('cav')">Caballería</button>
+
+<div id="result"></div><script>
+function speak(t){
+let msg=new SpeechSynthesisUtterance(t);
+msg.lang="es-ES";
+speechSynthesis.speak(msg);
+}
+
+function decide(type){
+let res="";
+
+if(type==="inf") res="Envía Caballería";
+if(type==="ran") res="Envía Infantería";
+if(type==="cav") res="Envía Rango";
+
+document.getElementById("result").innerText=res;
+speak(res);
+}
+</script></body>
+</html>
